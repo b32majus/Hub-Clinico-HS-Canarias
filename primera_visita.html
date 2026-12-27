@@ -310,7 +310,7 @@
                         <!-- Matriz compacta de regiones -->
                         <h3 style="margin-top:20px;">Lesiones por región</h3>
                         <p class="info-note info-note--sm"><i class="fas fa-info-circle"></i> Introduzca el recuento de lesiones. Totales e IHS-4 se calculan automáticamente.</p>
-                        <p class="info-note info-note--sm"><i class="fas fa-stethoscope"></i> Para el cálculo del IHS-4, las fístulas puntúan 4 puntos. Si la fístula es drenante, introdúzcala solo en “fístulas drenantes”. Si no drena, introdúzcala solo en “fístulas no drenantes”. No registre la misma lesión en ambas columnas.</p>
+                        <p class="info-note info-note--sm"><i class="fas fa-stethoscope"></i> IHS-4 = nódulos inflamatorios + 2 × abscesos + 4 × fístulas drenantes. Las no drenantes no puntúan. Registre el recuento completo. Al anotar N, A o FD, las demás celdas vacías se cuentan como cero. Para indicar ausencia de actividad, escriba un cero en nódulos. Si la fístula es drenante, introdúzcala solo en “fístulas drenantes”. Si no drena, introdúzcala solo en “fístulas no drenantes”. No registre la misma lesión en ambas columnas.</p>
                         <div class="region-matrix-wrapper" style="overflow-x:auto;">
                             <table class="region-matrix" id="regionMatrix">
                                 <thead>
@@ -435,7 +435,7 @@
                                     <input type="number" id="Eco_Abscesos_Total" min="0">
                                 </div>
                                 <div class="form-group">
-                                    <label for="Eco_Fistulas_Total">Eco Fístulas Total</label>
+                                    <label for="Eco_Fistulas_Total">Eco Fístulas no drenantes</label>
                                     <input type="number" id="Eco_Fistulas_Total" min="0">
                                 </div>
                                 <div class="form-group">
@@ -443,7 +443,7 @@
                                     <input type="number" id="Eco_Fistulas_Drenantes_Total" min="0">
                                 </div>
                                 <div class="form-group">
-                                    <label for="IHS4_Ecografico">IHS-4 Ecográfico</label>
+                                    <label for="IHS4_Ecografico">IHS-4 Ecográfico (indique nódulos, abscesos y drenantes, incluidos los ceros)</label>
                                     <input type="number" id="IHS4_Ecografico" readonly class="readonly-input">
                                 </div>
                                 <div class="form-group">
@@ -982,11 +982,11 @@
     <script src="modules/hubTools.js?v=20260502c"></script>
     <script src="modules/utils.js?v=20260502c"></script>
     <script src="modules/hsConfig.js?v=20260502c"></script>
-    <script src="modules/scoresHS.js?v=20260502c"></script>
-    <script src="modules/exportManagerHS.js?v=20260502c"></script>
+    <script src="modules/scoresHS.js?v=20261227ihs4"></script>
+    <script src="modules/exportManagerHS.js?v=20261227ihs4"></script>
     <script src="modules/fieldNormalizer.js?v=20260502c"></script>
     <script src="modules/dataManager.js?v=20260502c"></script>
-    <script src="modules/formControllerHS.js?v=20260502c"></script>
+    <script src="modules/formControllerHS.js?v=20261227ihs4"></script>
 
     <!-- Scripts globales -->
     <script src="script.js?v=20260502c"></script>

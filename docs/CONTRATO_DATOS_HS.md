@@ -55,10 +55,10 @@ Las cabeceras están definidas en `modules/hsConfig.js` → `HS_EXPORT_HEADERS`,
 
 ## Score IHS-4
 
-**Fórmula:** `IHS-4 = Nódulos + 2 × Abscesos + 4 × (Fístulas + Fístulas drenantes)`
+**Fórmula:** `IHS-4 = Nódulos inflamatorios + 2 × Abscesos + 4 × Fístulas drenantes`
 
 Regla de registro clínico:
-- Si la fístula no drena, registrar en **Fístulas**.
+- Las no drenantes no puntúan. Si la fístula no drena, registrar en **Fístulas**.
 - Si la fístula es drenante, registrar en **Fístulas drenantes**.
 - No registrar la misma lesión en ambas columnas.
 
@@ -67,6 +67,8 @@ Regla de registro clínico:
 | Leve | 0–3 |
 | Moderada | 4–10 |
 | Grave | >10 |
+
+Referencia del IHS-4 clínico: [guía española de 2026, §5.3](https://static.elsevier.es/actasdermo/spanish/S0001731026000499.pdf#page=8). No recalcular los históricos. El recuento clínico comienza al registrar N, A o FD (incluido cero). Las demás celdas del mapa se contabilizan como cero una vez iniciada la exploración. El cálculo ecográfico local requiere los tres recuentos explícitos y se mantiene separado.
 
 Se calculan dos variantes:
 - **IHS-4 Clínico** — basado en recuento clínico de lesiones
