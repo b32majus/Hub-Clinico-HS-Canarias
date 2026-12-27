@@ -68,7 +68,7 @@
     tbody.innerHTML = regions.map((region) => {
       const cells = lesionTypes.map((lt) => {
         const fieldId = `${region.key}_${lt.key}`;
-        return `<td><input type="number" id="${fieldId}" data-region="${region.key}" data-type="${lt.key}" min="0" class="region-lesion-input" value="0"></td>`;
+        return `<td><input type="number" id="${fieldId}" data-region="${region.key}" data-type="${lt.key}" min="0" class="region-lesion-input" placeholder="0"></td>`;
       }).join('');
       return `<tr><td>${region.label}</td>${cells}</tr>`;
     }).join('');
@@ -191,11 +191,11 @@
   }
 
   function recalculateEcoIHS4() {
-    const ecoN = toNum(val('Eco_Nodulos_Total'));
-    const ecoA = toNum(val('Eco_Abscesos_Total'));
-    const ecoF = toNum(val('Eco_Fistulas_Total'));
-    const ecoFD = toNum(val('Eco_Fistulas_Drenantes_Total'));
-    const score = ecoN + (ecoA * 2) + ((ecoF + ecoFD) * 4);
+    const score = HubTools.scoresHS.calculateIHS4({
+      nodulos: val('Eco_Nodulos_Total'),
+      abscesos: val('Eco_Abscesos_Total'),
+      fistulasDrenantes: val('Eco_Fistulas_Drenantes_Total')
+    });
     setVal('IHS4_Ecografico', score);
     setVal('IHS4_Ecografico_Categoria', HubTools?.scoresHS?.categorizeIHS4?.(score) || '');
   }
@@ -207,6 +207,9 @@
     const regions = HubTools.hsConfig.REGIONS;
     const lesionTypes = HubTools.hsConfig.LESION_TYPES;
 
+    // Las celdas vacías no inician una exploración. El cero escrito sí.
+    let evaluated = false;
+    let valid = true;
     let totalNodulos = 0;
     let totalAbscesos = 0;
     let totalFistulas = 0;
@@ -215,6 +218,9 @@
     regions.forEach((region) => {
       lesionTypes.forEach((lt) => {
         const fieldId = `${region.key}_${lt.key}`;
+        const field = document.getElementById(fieldId);
+        if (field && !field.validity.valid) valid = false;
+        if (val(fieldId) !== '' && lt.key !== 'Fistulas') evaluated = true;
         const v = toNum(val(fieldId));
         if (lt.key === 'Nodulos') totalNodulos += v;
         if (lt.key === 'Abscesos') totalAbscesos += v;
@@ -224,17 +230,16 @@
     });
 
     // Hidden inputs para exportación
-    setVal('Nodulos_Total', totalNodulos);
-    setVal('Abscesos_Total', totalAbscesos);
+    setVal('Nodulos_Total', evaluated && valid ? totalNodulos : '');
+    setVal('Abscesos_Total', evaluated && valid ? totalAbscesos : '');
     setVal('Fistulas_Total', totalFistulas);
-    setVal('Fistulas_Drenantes_Total', totalFistulasDrenantes);
+    setVal('Fistulas_Drenantes_Total', evaluated && valid ? totalFistulasDrenantes : '');
 
-    const ihs4 = HubTools?.scoresHS?.calculateIHS4?.({
+    const ihs4 = evaluated && valid ? HubTools.scoresHS.calculateIHS4({
       nodulos: totalNodulos,
       abscesos: totalAbscesos,
-      fistulas: totalFistulas,
       fistulasDrenantes: totalFistulasDrenantes
-    });
+    }) : '';
 
     setVal('IHS4_Clinico', ihs4);
 

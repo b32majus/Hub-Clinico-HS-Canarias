@@ -6,9 +6,13 @@ function toNumber(value, fallback = 0) {
   return Number.isNaN(num) ? fallback : num;
 }
 
-function calculateIHS4({ nodulos, abscesos, fistulas, fistulasDrenantes }) {
-  const totalFistulasIHS4 = toNumber(fistulas) + toNumber(fistulasDrenantes);
-  return toNumber(nodulos) + (toNumber(abscesos) * 2) + (totalFistulasIHS4 * 4);
+// DOI 10.1111/bjd.15748. Las fístulas no drenantes se registran sin puntuar.
+function calculateIHS4({ nodulos, abscesos, fistulasDrenantes }) {
+  const counts = [nodulos, abscesos, fistulasDrenantes].map(value => toNumber(value, null));
+  if (!counts.every(n => Number.isSafeInteger(n) && n >= 0)) return '';
+  const [n, a, fd] = counts;
+  const score = n + 2 * a + 4 * fd;
+  return Number.isSafeInteger(score) ? score : '';
 }
 
 function categorizeIHS4(score) {
